@@ -91,6 +91,19 @@ chmod +x install.sh
 
 **Note for macOS:** You may need to grant USB permissions. If you encounter permission issues, check System Preferences → Security & Privacy.
 
+#### Advanced Usage: Custom Firmware Paths
+
+You can specify custom paths for the firmware files using the following command-line options:
+
+- `-x` or `--xload`: Path to `x-load.bin`
+- `-u` or `--uboot`: Path to `u-boot.bin`
+- `-i` or `--uimage`: Path to `uImage`
+
+Example:
+```bash
+./install.sh -x /path/to/my/x-load.bin -u /path/to/my/u-boot.bin -i /path/to/my/uImage
+```
+
 The script will wait for the device to enter DFU mode.
 
 ### 5. Put your Nest device in DFU mode

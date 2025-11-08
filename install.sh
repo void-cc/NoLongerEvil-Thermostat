@@ -3,6 +3,47 @@
 
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
+# Default firmware paths
+XLOAD_BIN="$(cd "$SCRIPT_DIR/bin/firmware" && pwd)/x-load.bin"
+UBOOT_BIN="$(cd "$SCRIPT_DIR/bin/firmware" && pwd)/u-boot.bin"
+UIMAGE_BIN="$(cd "$SCRIPT_DIR/bin/firmware" && pwd)/uImage"
+
+# Function to display usage
+usage() {
+    echo "Usage: $0 [-x <x-load.bin>] [-u <u-boot.bin>] [-i <uImage>] [-h]"
+    echo "Options:"
+    echo "  -x, --xload    Path to x-load.bin"
+    echo "  -u, --uboot    Path to u-boot.bin"
+    echo "  -i, --uimage   Path to uImage"
+    echo "  -h, --help     Display this help message"
+    exit 1
+}
+
+# Parse command-line arguments
+while [[ "$#" -gt 0 ]]; do
+    case "$1" in
+        -x|--xload)
+            XLOAD_BIN="$2"
+            shift 2
+            ;;
+        -u|--uboot)
+            UBOOT_BIN="$2"
+            shift 2
+            ;;
+        -i|--uimage)
+            UIMAGE_BIN="$2"
+            shift 2
+            ;;
+        -h|--help)
+            usage
+            ;;
+        *)
+            echo "Unknown option: $1"
+            usage
+            ;;
+    esac
+done
+
 # Detect OS and architecture
 OS="$(uname -s)"
 ARCH="$(uname -m)"
@@ -62,11 +103,6 @@ echo "5. The device will reboot and enter DFU mode"
 echo ""
 echo "The installer will automatically detect the device and begin flashing..."
 echo ""
-
-# Set firmware paths (use absolute paths to avoid issues with sudo)
-XLOAD_BIN="$(cd "$SCRIPT_DIR/bin/firmware" && pwd)/x-load.bin"
-UBOOT_BIN="$(cd "$SCRIPT_DIR/bin/firmware" && pwd)/u-boot.bin"
-UIMAGE_BIN="$(cd "$SCRIPT_DIR/bin/firmware" && pwd)/uImage"
 
 # Verify firmware files exist
 if [ ! -f "$XLOAD_BIN" ]; then
@@ -139,4 +175,3 @@ else
     echo ""
     exit 1
 fi
-
